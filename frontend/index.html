@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AdPro+ – Ad Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="login-left">
+    <div class="login-left-top">
+      <div class="login-logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      </div>
+      <span class="login-brand">AdPro+</span>
+    </div>
+    <div class="login-form-area">
+      <div class="login-title">Sign in to your account</div>
+      <div class="login-sub">Enter your credentials to access the dashboard.</div>
+      <div class="login-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Demo: any email + password <strong>1234</strong>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <input class="form-input" type="email" id="loginEmail" placeholder="you@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="password-row">
+          <input class="form-input" type="password" id="loginPassword" placeholder="••••••••" style="padding-right:38px;" />
+          <button class="eye-toggle" onclick="togglePwd()" tabindex="-1">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="error-msg" id="loginError">Invalid credentials. Try password: 1234</div>
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="doLogin()">
+        <span id="loginBtnText">Sign In</span>
+      </button>
+      <div class="login-footer-note">Don't have an account? <a href="#">Request access</a></div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-right-grid"></div>
+    <div class="login-right-content">
+      <div class="login-right-badge"><span class="login-right-badge-dot"></span>Live Intelligence Platform</div>
+      <h2>Monitor every ad, every competitor, in real time.</h2>
+      <p>AdPro+ gives you full visibility into your campaigns and the competitive landscape — so you can act faster and bid smarter.</p>
+      <div class="feature-pills">
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Competitor Intelligence</div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>ROAS Benchmarking</div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>AI Strategy Insights</div>
+        <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Multi-Network Support</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="appShell">
+  <div class="topnav">
+    <div class="topnav-crumb">
+      <div class="crumb-item">
+        <span class="crumb-label">Achaté B.V. - Network</span>
+        <span class="crumb-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="crumb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      <div class="crumb-item">
+        <span class="crumb-label">Account</span>
+        <span class="crumb-sub">€17.34K</span>
+        <span class="crumb-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="crumb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      <div class="crumb-item">
+        <span class="crumb-label">Campaign Group</span>
+        <span class="crumb-sub">All Campaign Groups (3)</span>
+        <span class="crumb-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+      <div class="crumb-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      <div class="crumb-item active">
+        <span class="crumb-label">Campaign</span>
+        <span class="crumb-sub" id="crumbCampaign">All Campaigns (4)</span>
+        <span class="crumb-dropdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </div>
+    </div>
+    <div class="topnav-right">
+      <div class="topnav-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        May 5 – May 11, 2026
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="user-chip" onclick="showPage('account',document.querySelector('[data-page=account]'))">
+        <div class="user-avatar-sm" id="userInitials">JD</div>
+        <span id="userLabel">My Account</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-header">
+    <div class="mh-tabs">
+      <button class="mh-tab" onclick="setMhTab(this)">Day</button>
+      <button class="mh-tab" onclick="setMhTab(this)">Campaign Groups</button>
+      <button class="mh-tab active" onclick="setMhTab(this)">Campaigns</button>
+      <button class="mh-tab" onclick="setMhTab(this)">Ads</button>
+      <button class="mh-tab" onclick="setMhTab(this)">Sites</button>
+    </div>
+    <div class="filter-active-chip">Campaign Status: Recent<button onclick="this.closest('.filter-active-chip').remove()">✕</button></div>
+    <button class="icon-btn" title="Add filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+    <div class="mh-actions">
+      <button class="icon-btn" title="Refresh" onclick="showToast('Data refreshed')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 101.185-3.725"/></svg></button>
+      <button class="icon-btn active" title="Bar chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></button>
+      <button class="icon-btn" title="Download" onclick="showToast('Exporting CSV...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+      <div class="columns-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg>COLUMNS <span class="columns-sep">|</span> Default<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="btn-new"><span class="btn-new-main" onclick="openNewCampaignModal()">+ New</span><span class="btn-new-arrow" onclick="openNewCampaignModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+    </div>
+  </div>
+
+  <div class="app-body">
+    <nav class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Overview</div>
+        <div class="sidebar-item active" data-page="campaigns" onclick="showPage('campaigns',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Campaigns<span class="sidebar-badge" id="sbCampaigns">4</span>
+        </div>
+        <div class="sidebar-item" data-page="ads" onclick="showPage('ads',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Ads
+        </div>
+        <div class="sidebar-item" data-page="sites" onclick="showPage('sites',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>Sites
+        </div>
+        <div class="sidebar-item" data-page="countries" onclick="showPage('countries',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Countries
+        </div>
+        <div class="sidebar-item" data-page="platforms" onclick="showPage('platforms',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/></svg>Platforms
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Intelligence</div>
+        <div class="sidebar-item" data-page="intel" onclick="showPage('intel',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>Competitor Intel
+        </div>
+        <div class="sidebar-item" data-page="trends" onclick="showPage('trends',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>Market Trends
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Settings</div>
+        <div class="sidebar-item" data-page="account" onclick="showPage('account',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Account
+        </div>
+      </div>
+    </nav>
+
+    <div class="content">
+
+      <!-- CAMPAIGNS -->
+      <div class="page-section active" id="page-campaigns">
+        <div class="onboarding-panel">
+          <div class="onboarding-grid">
+            <div class="onboarding-score">
+              <div class="score-label">Onboarding Score:</div>
+              <div class="score-value">Good</div>
+              <div class="score-ring">
+                <svg viewBox="0 0 90 90"><circle class="score-ring-track" cx="45" cy="45" r="35"/><circle class="score-ring-fill" cx="45" cy="45" r="35"/></svg>
+                <div class="score-pct">80%</div>
+              </div>
+            </div>
+            <div class="onboarding-steps">
+              <div class="ob-step"><div class="ob-icon done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="ob-name">Create Campaign</span><span class="ob-count">2/2</span></div>
+              <div class="ob-step"><div class="ob-icon done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="ob-name">Complete Account Setup</span><span class="ob-count">2/2</span></div>
+              <div class="ob-step"><div class="ob-icon done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span class="ob-name">Add Payment Method</span></div>
+              <div class="ob-step active"><div class="ob-icon active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="ob-name">Launch Your Campaign</span><span class="ob-count">1/2</span></div>
+              <div class="ob-step"><div class="ob-icon pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="ob-name">Review Campaign Performance</span></div>
+            </div>
+            <div class="onboarding-detail">
+              <div class="od-head">
+                <div class="od-title"><div class="od-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="od-title-text">Launch Your Campaign</span></div>
+                <div class="od-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Learn More</div>
+              </div>
+              <div class="od-desc">Your campaigns do not have enough Running ads. Make sure your campaigns have 4–9 ads in Running status.</div>
+              <div class="od-progress">1/2</div>
+              <div class="od-footer">
+                <div class="od-nav"><span>Previous</span><span class="od-nav-sep">|</span><span>Next Step</span></div>
+                <button class="btn-review" onclick="showToast('Reviewing ads...')">Review Ads</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div class="section-title">All Campaign Groups</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3);">Last 7 Days
+            <div class="topnav-date" style="font-size:12px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              May 5 – May 11, 2026
+            </div>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="td-check"><input type="checkbox" id="checkAll" onclick="toggleAll(this)" /></th>
+                  <th class="td-toggle"></th>
+                  <th>Campaign Name</th>
+                  <th>Delivery Status</th>
+                  <th>Type</th>
+                  <th class="sorted">Camp. ID</th>
+                  <th>Camp. Group ID</th>
+                  <th>Camp. Group Name</th>
+                  <th class="text-right">Spent</th>
+                  <th class="text-right">Budget</th>
+                  <th class="text-right">Estim. Daily Cap</th>
+                  <th class="text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="campaignTableBody"></tbody>
+            </table>
+          </div>
+          <div class="disclaimer">* All amounts above are estimates that can be readjusted according to monthly data verification.</div>
+          <div class="table-footer">
+            <div><span style="font-size:11px;color:var(--text4);">–</span>&nbsp;&nbsp;<span class="table-footer-sum" id="tableTotal">€2,161.03</span></div>
+            <div class="pagination"><div class="page-btn">‹</div><span class="page-info" id="pageInfo">1–4 of 4</span><div class="page-btn">›</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADS -->
+      <div class="page-section" id="page-ads">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div><div class="section-title">Ad Creatives</div><div class="section-sub">All ad creatives across your active campaigns</div></div>
+          <button class="btn-review" onclick="openNewCampaignModal()">+ Create New Ad</button>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Total Ads</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div></div><div class="mc-value">12</div><span class="mc-change up">↑ +3 this week</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Running</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="mc-value">7</div><span class="mc-change up">↑ Active</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Avg. CTR</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div></div><div class="mc-value">3.9%</div><span class="mc-change up">↑ +0.4%</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Top ROAS</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div><div class="mc-value">4.2×</div><span class="mc-change up">↑ Best performer</span></div>
+        </div>
+        <div class="ads-grid" id="adsGrid"></div>
+      </div>
+
+      <!-- SITES -->
+      <div class="page-section" id="page-sites">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div><div class="section-title">Publisher Sites</div><div class="section-sub">Performance breakdown by publisher sites where your ads are displayed</div></div>
+        </div>
+        <div class="table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Site / Domain</th>
+                  <th>Category</th>
+                  <th class="text-right">Campaigns</th>
+                  <th class="text-right">Impressions</th>
+                  <th class="text-right">Clicks</th>
+                  <th class="text-right">CTR</th>
+                  <th class="text-right">CPC</th>
+                  <th class="text-right">Spend</th>
+                  <th>Quality</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sitesBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span style="font-size:12px;color:var(--text3);">Showing top 12 publisher sites by spend</span>
+            <div class="pagination"><div class="page-btn">‹</div><span class="page-info">1–12 of 12</span><div class="page-btn">›</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COUNTRIES -->
+      <div class="page-section" id="page-countries">
+        <div style="margin-bottom:18px;"><div class="section-title">Countries</div><div class="section-sub">Geographic performance breakdown across all active campaigns</div></div>
+        <div class="table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Flag</th><th>Country</th><th>Code</th>
+                  <th class="text-right">Campaigns</th><th class="text-right">Spent</th>
+                  <th class="text-right">Impressions</th><th class="text-right">CTR</th>
+                  <th class="text-right">CPC</th><th class="text-right">Conversions</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="countriesBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span style="font-size:12px;color:var(--text3);">Showing all 40 supported countries</span>
+            <div class="pagination"><div class="page-btn">‹</div><span class="page-info">1–40 of 40</span><div class="page-btn">›</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATFORMS -->
+      <div class="page-section" id="page-platforms">
+        <div style="margin-bottom:18px;"><div class="section-title">Platforms</div><div class="section-sub">Device and platform performance across all campaigns</div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;" id="platformCards"></div>
+        <div class="table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th><th>Device Type</th><th>OS / Version</th>
+                  <th class="text-right">Spend Share</th><th class="text-right">Impressions</th>
+                  <th class="text-right">CTR</th><th class="text-right">Conv. Rate</th><th class="text-right">CPC</th><th>Trend</th>
+                </tr>
+              </thead>
+              <tbody id="platformsBody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span style="font-size:12px;color:var(--text3);">Data from last 7 days across all active campaigns</span></div>
+        </div>
+      </div>
+
+      <!-- INTEL -->
+      <div class="page-section" id="page-intel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+          <div><div class="section-title">Competitor Intelligence</div><div class="section-sub">Live competitive analysis · Benchmarked against top 8 advertisers in your category</div></div>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Your Rank</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg></div></div><div class="mc-value">#3</div><span class="mc-change up">↑ +1 this week</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Avg. Comp. CPC</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div></div><div class="mc-value">€0.84</div><span class="mc-change down">↓ You: €0.71</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">Share of Voice</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div></div><div class="mc-value">18%</div><span class="mc-change up">↑ +3% vs last week</span></div>
+          <div class="metric-card"><div class="mc-top"><span class="mc-label">New Competitors</span><div class="mc-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div></div><div class="mc-value">2</div><span class="mc-change neutral">→ Detected</span></div>
+        </div>
+        <div class="intel-grid">
+          <div class="intel-card">
+            <div class="intel-card-title">Top Competitor Spend Estimates (Weekly)</div>
+            <div id="compSpendList"></div>
+          </div>
+          <div class="intel-card">
+            <div class="intel-card-title">Competitor Ad Format Mix</div>
+            <div id="compFormatList"></div>
+          </div>
+          <div class="intel-card">
+            <div class="intel-card-title">Keyword Overlap Analysis</div>
+            <div id="kwOverlapList"></div>
+          </div>
+          <div class="intel-card">
+            <div class="intel-card-title">Peak Activity Hours (Competitors)</div>
+            <div id="peakHoursList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRENDS (AI-POWERED) -->
+      <div class="page-section" id="page-trends">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+          <div><div class="section-title">Market Trends</div><div class="section-sub" id="trendsSubtitle">AI-powered creative suggestions and industry-wide performance signals · May 2026</div></div>
+          <button class="btn-refresh" id="refreshTrendsBtn" onclick="loadAITrends()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            Refresh AI Analysis
+          </button>
+        </div>
+
+        <!-- AI STREAMING BANNER -->
+        <div class="ai-streaming-container" id="aiBanner">
+          <div class="ai-brand">
+            <div class="ai-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+            <div class="ai-meta">AdPro+ AI Analysis · May 2026</div>
+          </div>
+          <div class="ai-headline" id="aiHeadline">Loading live market intelligence…</div>
+          <div class="ai-body" id="aiBody"><div class="ai-loading"><div class="spinner-dark"></div>Analyzing 4.2M impressions across 38 active markets…</div></div>
+        </div>
+
+        <!-- AI CREATIVE CARDS -->
+        <div class="ai-section-title" style="margin-bottom:12px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          AI Creative Upgrade Suggestions
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;" id="trendCardsContainer">
+          <div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--text4);font-size:13px;">
+            <div class="ai-loading" style="justify-content:center;"><div class="spinner-dark"></div>Generating personalized recommendations…</div>
+          </div>
+        </div>
+
+        <!-- KEYWORDS + FORMATS -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+          <div class="table-panel" style="padding:20px;">
+            <div class="ai-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              Rising Keywords This Week
+            </div>
+            <div id="trendKeywords"></div>
+          </div>
+          <div class="table-panel" style="padding:20px;">
+            <div class="ai-section-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              Format Performance Index
+            </div>
+            <div id="trendFormats"></div>
+          </div>
+        </div>
+
+        <!-- SEASONAL -->
+        <div class="table-panel" style="padding:20px;margin-bottom:20px;">
+          <div class="ai-section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Seasonal Opportunity Calendar — Next 30 Days
+          </div>
+          <div id="seasonalSignals" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;"></div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT -->
+      <div class="page-section" id="page-account">
+        <div style="margin-bottom:20px;"><div class="section-title">Account Settings</div><div class="section-sub">Manage your profile and preferences</div></div>
+        <div class="account-grid">
+          <div class="account-card">
+            <div class="account-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</div>
+            <div class="account-field"><div class="account-field-label">Name</div><div class="account-field-val" id="acName">–</div></div>
+            <div class="account-field"><div class="account-field-label">Email</div><div class="account-field-val" id="acEmail" style="font-family:var(--mono);font-size:13px;">–</div></div>
+            <div class="account-field"><div class="account-field-label">Account</div><div class="account-field-val">Achaté B.V. – Steelstofzuiger Pro – SC</div></div>
+            <div class="account-field"><div class="account-field-label">Plan</div><div><span class="plan-badge">Pro Intelligence</span></div></div>
+          </div>
+          <div class="account-card">
+            <div class="account-card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Preferences</div>
+            <div class="pref-row"><span class="pref-label">Email notifications</span><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+            <div class="pref-row"><span class="pref-label">Weekly digest</span><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+            <div class="pref-row"><span class="pref-label">Competitor alerts</span><div class="toggle off" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+            <div class="pref-row"><span class="pref-label">AI recommendations</span><div class="toggle on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+            <button class="sign-out-btn" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay hidden" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title">New Campaign</div>
+    <div class="modal-desc">Configure your campaign settings to get started.</div>
+    <div class="modal-form-group">
+      <label class="modal-label">Campaign Name</label>
+      <input class="modal-input" type="text" id="newName" placeholder="e.g. NL / BE / CONV Mobile / May 2026" />
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Campaign Goal</label>
+      <select class="modal-select" id="newGoal">
+        <option value="">Select a goal…</option>
+        <option>Maximise Conversions</option>
+        <option>Maximise Clicks</option>
+        <option>Brand Awareness</option>
+        <option>Drive Traffic</option>
+        <option>Lead Generation</option>
+      </select>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Bidding Strategy</label>
+      <div class="strategy-chips" id="strategyChips">
+        <div class="strategy-chip" onclick="selectStrat(this)">Max Conversions</div>
+        <div class="strategy-chip" onclick="selectStrat(this)">Target CPA</div>
+        <div class="strategy-chip" onclick="selectStrat(this)">Target ROAS</div>
+        <div class="strategy-chip" onclick="selectStrat(this)">Max Clicks</div>
+        <div class="strategy-chip" onclick="selectStrat(this)">Manual CPC</div>
+        <div class="strategy-chip" onclick="selectStrat(this)">CPM</div>
+      </div>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Daily Budget (€)</label>
+      <input class="modal-input" type="number" id="newBudget" placeholder="50.00" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-create" onclick="createCampaign()">+ Create Campaign</button>
+    </div>
+  </div>
+</div>
+
+<!-- AD DETAIL MODAL -->
+<div class="overlay hidden" id="adModalOverlay" onclick="if(event.target===this)closeAdModal()">
+  <div class="modal" style="width:520px;">
+    <button class="modal-close" onclick="closeAdModal()">✕</button>
+    <div id="adModalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastText">Done!</span>
+  <span class="toast-close" onclick="this.closest('.toast').classList.add('hidden')">✕</span>
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
