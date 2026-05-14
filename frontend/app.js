@@ -1,5 +1,5 @@
 // ─── DATA ───
-const API_BASE_URL = "http://localhost:10000";
+const API_BASE_URL = "https://backend-final-project-8frb.onrender.com";
 let authToken = "";
 let campaigns = [];
 /*, name:'NL /BE / CONV Mobile IOS/ Steelstofzuiger Pro', status:'Running', active:true, type:'Native', groupId:'96051', groupName:'NL / BE conv / S', spent:'€654.34', budget:'€50.00 Daily', cap:'€50.00' },
